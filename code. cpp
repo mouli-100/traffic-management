@@ -1,0 +1,114 @@
+#include <iostream>
+#include <string>
+#include <vector>
+
+using namespace std;
+
+struct way
+{
+    string name;
+    int vehicles;
+};
+
+void display(vector<way> ways)
+{
+    cout << "\npresent Traffic Status:\n";
+    for (int i = 0; i < ways.size(); i++)
+    {
+        cout << ways[i].name << " : " << ways[i].vehicles << "\n";
+    }
+}
+
+int main()
+{
+    int num, ch, wayNo, addvehicles;
+
+    cout << "Enter number of ways: ";
+    cin >> num;
+
+    vector<way> ways(num);
+
+    for (int j = 0; j < num; j++)
+    {
+        cout << "Enter way name: ";
+        cin >> ways[j].name;
+
+        cout << "Enter no. Of vehicles in " << ways[j].name << " : ";
+        cin >> ways[j].vehicles;
+    }
+
+    do
+    {
+        cout << "\n--- TRAFFIC CONTROL OPTIONS ---";
+        cout << "\n1. Show Present Traffic";
+        cout << "\n2. Give Green Signal";
+        cout << "\n3. Add Vehicles";
+        cout << "\n4. Emergency Clear way";
+        cout << "\n5. Exit";
+        cout << "\nEnter Command: ";
+        cin >> ch;
+
+        switch (ch)
+        {
+            case 1:
+                display(ways);
+                break;
+
+            case 2:
+                cout << "Enter way number (1 to " << num << " ): ";
+                cin >> wayNo;
+
+                if (wayNo >= 1 && wayNo <= num)
+                {
+                    cout << ways[wayNo - 1].name << " GREEN SIGNAL\n";
+                    ways[wayNo - 1].vehicles = max(0, ways[wayNo - 1].vehicles - 10);
+                }
+                else
+                {
+                    cout << "Invalid way!\n";
+                }
+                break;
+
+            case 3:
+                cout << "Enter way number: ";
+                cin >> wayNo;
+                cout << "Enter no. Of vehicles to add: ";
+                cin >> addvehicles;
+
+                if (wayNo >= 1 && wayNo <= num)
+                {
+                    ways[wayNo - 1].vehicles += addvehicles;
+                }
+                else
+                {
+                    cout << "Invalid way!\n";
+                }
+                break;
+
+            case 4:
+                cout << "Enter way number: ";
+                cin >> wayNo;
+
+                if (wayNo >= 1 && wayNo <= num)
+                {
+                    ways[wayNo - 1].vehicles = 0;
+                    cout << ways[wayNo - 1].name << " cleared for emergency vehicle.\n";
+                }
+                else
+                {
+                    cout << "Invalid way!\n";
+                }
+                break;
+
+            case 5:
+                cout << "code Ended.\n";
+                break;
+
+            default:
+                cout << "Wrong Command!\n";
+        }
+
+    } while (ch != 5);
+
+    return 0;
+}
